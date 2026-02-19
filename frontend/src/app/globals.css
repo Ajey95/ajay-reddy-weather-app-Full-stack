@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background-start: #1a3c44;
+  --background-end: #101f22;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, var(--background-start) 0%, var(--background-end) 60%);
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(16, 31, 34, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 204, 242, 0.15);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-overlay {
+  background: rgba(16, 31, 34, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(13, 204, 242, 0.2);
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px rgba(13, 204, 242, 0.3);
+}
+
+.neon-text {
+  text-shadow: 0 0 5px rgba(13, 204, 242, 0.5);
+}
+
+/* Toggle Switch Animation */
+.toggle-checkbox:checked {
+  right: 0;
+  border-color: #0dccf2;
+}
+
+.toggle-checkbox:checked+.toggle-label {
+  background-color: #0dccf2;
+}
+
+.terminal-text {
+  font-family: "Courier New", Courier, monospace;
+}

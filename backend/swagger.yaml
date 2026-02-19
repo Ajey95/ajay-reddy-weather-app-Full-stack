@@ -1,0 +1,165 @@
+openapi: 3.0.0
+info:
+  title: Weather App API
+  description: API Documentation for the AI-Enhanced Weather Application
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local Development Server
+
+paths:
+  /weather/{location}:
+    get:
+      summary: Get weather data by location name
+      parameters:
+        - in: path
+          name: location
+          schema:
+            type: string
+          required: true
+          description: Name of the city (e.g., London, New York)
+      responses:
+        '200':
+          description: Successful response with weather data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  location:
+                    type: string
+                  temperature:
+                    type: number
+                  condition:
+                    type: string
+                  forecast:
+                    type: array
+                    items:
+                      type: object
+
+  /summary:
+    post:
+      summary: Generate AI weather summary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                location: 
+                  type: string
+                temperature: 
+                  type: number
+                condition: 
+                  type: string
+      responses:
+        '200':
+          description: JSON object with summary text and keywords
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: string
+                  keywords:
+                    type: string
+
+  /media/{location}:
+    get:
+      summary: Get context-aware media (video/map)
+      parameters:
+        - in: path
+          name: location
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: LLM-generated search keywords
+        - in: query
+          name: period
+          schema:
+            type: string
+          description: Time period (morning, afternoon, evening, night)
+      responses:
+        '200':
+          description: Media URLs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  videoUrl:
+                    type: string
+                  mapEmbedUrl:
+                    type: string
+
+  /history:
+    get:
+      summary: Get all search history
+      responses:
+        '200':
+          description: List of history items
+    post:
+      summary: Add a search history item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                location:
+                  type: string
+                temperature:
+                  type: number
+  
+  /history/{id}:
+    put:
+      summary: Update a history item (e.g. add note)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note:
+                  type: string
+      responses:
+        '200':
+          description: Updated item
+    delete:
+      summary: Delete a history item
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item deleted
+
+  /history/export:
+    get:
+      summary: Export history data
+      parameters:
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json, csv]
+      responses:
+        '200':
+          description: File download (JSON or CSV)
